@@ -1,4 +1,4 @@
-# Lifeline
+# LifeDrop
 
 A blood donor discovery and coordination platform. People who need blood can find
 compatible donors nearby; people who can give blood can register, stay in control of
@@ -8,6 +8,9 @@ This is a working application, not a mockup. Every visible control performs a re
 action backed by the API and the database.
 
 ---
+
+##Live working url
+https://lifedrop-mu.vercel.app/
 
 ## Table of contents
 
