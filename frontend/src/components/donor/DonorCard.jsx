@@ -93,12 +93,12 @@ export default function DonorCard({ donor, onRequest, onSelect, selected = false
         </div>
       </dl>
 
-      <div className="mt-4 flex items-center gap-2">
-        <Button as="link" to={`/donors/${donor.id}`} variant="secondary" size="sm" className="flex-1">
+      <div className="mt-4 flex flex-wrap items-center gap-2">
+        <Button as="link" to={`/donors/${donor.id}`} variant="secondary" size="sm" className="min-w-0 flex-1 whitespace-nowrap">
           View profile
         </Button>
         {onRequest && !donor.isSelf && (
-          <Button variant="primary" size="sm" className="flex-1" onClick={() => onRequest(donor)}>
+          <Button variant="primary" size="sm" className="min-w-0 flex-1 whitespace-nowrap" onClick={() => onRequest(donor)}>
             Request blood
           </Button>
         )}

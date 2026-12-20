@@ -236,7 +236,7 @@ export default function SearchPage() {
           className={cx(
             'mt-6 grid gap-6',
             desktopView === 'split'
-              ? 'lg:grid-cols-[14.5rem_minmax(0,1fr)_22rem] xl:grid-cols-[16rem_minmax(0,1fr)_27rem]'
+              ? 'lg:grid-cols-[14.5rem_minmax(0,1fr)_22rem] xl:grid-cols-[15.5rem_minmax(0,1fr)_26rem]'
               : 'lg:grid-cols-[16rem_minmax(0,1fr)]'
           )}
         >
@@ -346,16 +346,15 @@ export default function SearchPage() {
                   />
                 </div>
                 {donors.length > 0 && (
-                  <div className="mt-4 flex gap-3 overflow-x-auto pb-2">
+                  <div className="mt-4 grid gap-4 sm:grid-cols-2">
                     {donors.map((donor) => (
-                      <div key={donor.id} className="w-72 shrink-0">
-                        <DonorCard
-                          donor={donor}
-                          selected={selectedId === donor.id}
-                          onSelect={(d) => setSelectedId((prev) => (prev === d.id ? null : d.id))}
-                          onRequest={setRequestTarget}
-                        />
-                      </div>
+                      <DonorCard
+                        key={donor.id}
+                        donor={donor}
+                        selected={selectedId === donor.id}
+                        onSelect={(d) => setSelectedId((prev) => (prev === d.id ? null : d.id))}
+                        onRequest={setRequestTarget}
+                      />
                     ))}
                   </div>
                 )}
@@ -401,7 +400,7 @@ export default function SearchPage() {
 
               {!results.loading && !results.error && donors.length > 0 && (
                 <>
-                  <div className={cx('grid gap-4', desktopView === 'split' ? 'sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2' : 'sm:grid-cols-2')}>
+                  <div className={cx('grid gap-4', desktopView === 'split' ? 'sm:grid-cols-2 lg:grid-cols-1' : 'sm:grid-cols-2')}>
                     {donors.map((donor) => (
                       <DonorCard
                         key={donor.id}
