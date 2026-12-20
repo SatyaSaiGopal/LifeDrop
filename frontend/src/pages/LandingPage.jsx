@@ -37,7 +37,7 @@ export default function LandingPage() {
 
               <p className="mt-5 max-w-xl text-base leading-relaxed text-ink-600 sm:text-lg">
                 Search verified donors near you by blood group and distance, or register as a donor so people nearby
-                can reach you. Every donor on Lifeline controls their own availability and contact preference.
+                can reach you. Every donor on LifeDrop controls their own availability and contact preference.
               </p>
 
               <div className="mt-7 flex flex-col gap-3 sm:flex-row">
@@ -106,7 +106,7 @@ export default function LandingPage() {
       {/* ---------------- How it works ---------------- */}
       <section className="border-b border-ink-200 bg-ink-50 py-14 sm:py-16">
         <div className="mx-auto max-w-content px-4 sm:px-6 lg:px-8">
-          <h2 className="text-2xl font-bold tracking-tight text-ink-900">How Lifeline works</h2>
+          <h2 className="text-2xl font-bold tracking-tight text-ink-900">How LifeDrop works</h2>
           <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ink-600">
             Three steps, whether you need blood or want to give it.
           </p>
@@ -115,12 +115,12 @@ export default function LandingPage() {
             <Step
               number="1"
               title="Search by location and blood group"
-              body="Share your location or type a city, pick a blood group and a radius. Lifeline ranks donors by distance and shows who is available right now."
+              body="Share your location or type a city, pick a blood group and a radius. LifeDrop ranks donors by distance and shows who is available right now."
             />
             <Step
               number="2"
               title="Raise a request if you need blood"
-              body="Create a request with the hospital, units needed and how urgent it is. Lifeline finds compatible donors near the hospital so you are not calling around."
+              body="Create a request with the hospital, units needed and how urgent it is. LifeDrop finds compatible donors near the hospital so you are not calling around."
             />
             <Step
               number="3"
@@ -149,7 +149,7 @@ export default function LandingPage() {
             <div>
               <h2 className="text-2xl font-bold tracking-tight text-ink-900">Privacy is built in</h2>
               <p className="mt-2 text-sm leading-relaxed text-ink-600">
-                Blood donation is health information. Lifeline is designed so that helping someone does not mean
+                Blood donation is health information. LifeDrop is designed so that helping someone does not mean
                 giving up your privacy.
               </p>
               <ul className="mt-6 space-y-3.5">
@@ -169,9 +169,9 @@ export default function LandingPage() {
             </div>
 
             <div className="rounded-2xl border border-ink-200 bg-ink-50 p-6">
-              <h3 className="text-sm font-semibold text-ink-900">What Lifeline is not</h3>
+              <h3 className="text-sm font-semibold text-ink-900">What LifeDrop is not</h3>
               <p className="mt-2 text-sm leading-relaxed text-ink-600">
-                Lifeline is not a hospital, blood bank or emergency service. It does not decide whether you can
+                LifeDrop is not a hospital, blood bank or emergency service. It does not decide whether you can
                 donate or receive blood.
               </p>
               <ul className="mt-4 space-y-2.5 text-sm text-ink-600">

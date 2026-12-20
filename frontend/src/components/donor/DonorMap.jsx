@@ -8,54 +8,79 @@ const LeafletMap = lazy(() => import('./LeafletMap'));
 const MAP_ENABLED = import.meta.env.VITE_MAP_ENABLED !== 'false';
 
 /**
- * Donor map. Renders approximate donor locations and the search centre.
- *
- * The map is an optional enhancement: when it is disabled by configuration or
- * fails to load, the surrounding page still works and we show a short note
- * rather than a broken embed.
+ * Interactive map wrapper for both donor discovery and blood request areas.
+ * Degrades cleanly if maps are disabled or location coordinates are missing.
  */
 export default function DonorMap({
-  center,
+  mode = 'donors',
+  center = null,
   donors = [],
+  requests = [],
   selectedId = null,
   onSelectDonor,
+  onViewDonor,
+  onRequestDonor,
+  onSelectRequest,
+  onViewRequest,
   radiusKm,
   height = '100%',
   className = '',
   showRadius = true,
+  showLegend = true,
+  showCenterMarker = true,
 }) {
-  const points = useMemo(
-    () =>
-      donors
-        .filter((d) => Array.isArray(d.approxLocation) && d.approxLocation.length === 2)
-        .map((d) => ({
-          id: d.id,
-          name: d.name,
-          bloodGroup: d.bloodGroup,
-          distanceKm: d.distanceKm,
+  const points = useMemo(() => {
+    if (mode === 'requests') {
+      return requests
+        .filter((r) => Array.isArray(r.approxLocation) && r.approxLocation.length === 2)
+        .map((r) => ({
+          id: r.id,
+          bloodGroup: r.bloodGroup,
+          urgency: r.urgency,
+          unitsRequired: r.unitsRequired,
+          hospitalName: r.hospitalName,
+          city: r.city,
+          patientName: r.patientName,
           // approxLocation is [lng, lat]; Leaflet wants [lat, lng].
-          position: [d.approxLocation[1], d.approxLocation[0]],
-          available: d.available,
-        })),
-    [donors]
-  );
+          position: [r.approxLocation[1], r.approxLocation[0]],
+        }));
+    }
+
+    return donors
+      .filter((d) => Array.isArray(d.approxLocation) && d.approxLocation.length === 2)
+      .map((d) => ({
+        id: d.id,
+        name: d.name,
+        bloodGroup: d.bloodGroup,
+        distanceKm: d.distanceKm,
+        area: d.areaLabel || [d.city, d.state].filter(Boolean).join(', '),
+        // approxLocation is [lng, lat]; Leaflet wants [lat, lng].
+        position: [d.approxLocation[1], d.approxLocation[0]],
+        available: d.available,
+        rawDonor: d,
+      }));
+  }, [mode, donors, requests]);
 
   if (!MAP_ENABLED) {
     return (
       <MapFallback
         height={height}
         className={className}
-        message="The map is disabled in this environment. Donor results and distances are still shown in the list."
+        message="The map is disabled in this environment. Results and distances are still shown in the list."
       />
     );
   }
 
-  if (!center) {
+  if (!center && points.length === 0) {
     return (
       <MapFallback
         height={height}
         className={className}
-        message="Set a search location to see donors on the map."
+        message={
+          mode === 'requests'
+            ? 'No mapped blood request coordinates available for this filter.'
+            : 'Set a search location to see donors on the map.'
+        }
       />
     );
   }
@@ -70,12 +95,19 @@ export default function DonorMap({
         }
       >
         <LeafletMap
-          center={[center.latitude, center.longitude]}
+          mode={mode}
+          center={center ? [center.latitude, center.longitude] : null}
           points={points}
           selectedId={selectedId}
           onSelectDonor={onSelectDonor}
+          onViewDonor={onViewDonor}
+          onRequestDonor={onRequestDonor}
+          onSelectRequest={onSelectRequest}
+          onViewRequest={onViewRequest}
           radiusKm={radiusKm}
           showRadius={showRadius}
+          showLegend={showLegend}
+          showCenterMarker={showCenterMarker}
         />
       </Suspense>
     </div>

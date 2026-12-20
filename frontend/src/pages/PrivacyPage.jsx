@@ -8,7 +8,7 @@ export default function PrivacyPage() {
       <header>
         <h1 className="text-2xl font-bold tracking-tight text-ink-900 sm:text-3xl">Privacy and your data</h1>
         <p className="mt-3 text-sm leading-relaxed text-ink-600">
-          Blood donation is health information, so Lifeline is built to share as little as possible while still
+          Blood donation is health information, so LifeDrop is built to share as little as possible while still
           connecting the right people.
         </p>
       </header>
@@ -53,7 +53,7 @@ export default function PrivacyPage() {
         <div className="rounded-xl border border-amber-200 bg-amber-50 p-4 sm:p-5">
           <h2 className="text-sm font-semibold text-amber-900">Medical disclaimer</h2>
           <p className="mt-2 text-sm leading-relaxed text-amber-900">
-            Lifeline is a donor discovery and coordination platform. It does not provide medical advice, does not
+            LifeDrop is a donor discovery and coordination platform. It does not provide medical advice, does not
             decide whether you can donate or receive blood, and does not replace doctors, hospitals, blood banks or
             emergency services. Final eligibility and compatibility must be confirmed by a qualified medical
             professional or the relevant blood bank.

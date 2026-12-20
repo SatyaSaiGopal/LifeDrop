@@ -15,7 +15,7 @@ export function Logo({ className = '' }) {
           <path d="M12 3c-3 3.4-5.5 6-5.5 9a5.5 5.5 0 0 0 11 0c0-3-2.5-5.6-5.5-9Z" />
         </svg>
       </span>
-      <span className="text-base font-bold tracking-tight text-ink-900">Lifeline</span>
+      <span className="text-base font-bold tracking-tight text-ink-900">LifeDrop</span>
     </span>
   );
 }
@@ -69,7 +69,7 @@ export default function Navbar() {
 
       <div className="mx-auto flex h-16 max-w-content items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         <div className="flex items-center gap-8">
-          <Link to="/" aria-label="Lifeline home" className="rounded-lg">
+          <Link to="/" aria-label="LifeDrop home" className="rounded-lg">
             <Logo />
           </Link>
 

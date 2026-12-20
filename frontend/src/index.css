@@ -145,15 +145,59 @@
   }
 }
 
-/* --- Leaflet: keep the map on-brand and above nothing --- */
+/* --- Leaflet: keep the map on-brand, rich, and cleanly layered --- */
 .leaflet-container {
   font-family: inherit;
-  background: #eef0f2;
+  background: #e9eef3;
   z-index: 0;
 }
 .leaflet-control-attribution {
   font-size: 10px;
+  background: rgba(255, 255, 255, 0.85) !important;
 }
 .leaflet-popup-content-wrapper {
-  border-radius: 0.5rem;
+  border-radius: 0.75rem;
+  box-shadow: 0 10px 25px -5px rgba(16, 24, 40, 0.16), 0 4px 10px -2px rgba(16, 24, 40, 0.08);
+  padding: 2px;
+}
+.leaflet-popup-content {
+  margin: 10px 12px;
+}
+
+@keyframes lifedropPulse {
+  0% {
+    transform: translate(-50%, -50%) scale(0.85);
+    opacity: 0.75;
+  }
+  70% {
+    transform: translate(-50%, -50%) scale(1.75);
+    opacity: 0;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1.75);
+    opacity: 0;
+  }
+}
+
+.lifedrop-pulse-ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  border-radius: 9999px;
+  pointer-events: none;
+  animation: lifedropPulse 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.lifedrop-distance-tooltip {
+  background: #ffffff;
+  border: 1px solid #fecaca;
+  color: #991b1b;
+  font-weight: 700;
+  font-size: 11px;
+  padding: 2px 7px;
+  border-radius: 9999px;
+  box-shadow: 0 2px 6px rgba(16, 24, 40, 0.15);
+}
+.lifedrop-distance-tooltip::before {
+  display: none;
 }

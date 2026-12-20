@@ -18,7 +18,7 @@ const logger = require('../src/utils/logger');
 // Demo accounts share this password so the app can be exercised locally.
 const DEMO_PASSWORD = 'Demo@1234';
 // Tag demo accounts so they can be removed without touching real data.
-const DEMO_EMAIL_DOMAIN = 'demo.lifeline.test';
+const DEMO_EMAIL_DOMAIN = 'demo.lifedrop.test';
 
 /** Deterministic pseudo-random so re-seeding produces the same spread. */
 let seed = 42;

@@ -54,7 +54,7 @@ function makeClient() {
         body: body === undefined ? undefined : JSON.stringify(body),
       });
       const setCookie = res.headers.getSetCookie ? res.headers.getSetCookie() : [];
-      const session = setCookie.find((c) => c.startsWith('lifeline_token='));
+      const session = setCookie.find((c) => c.startsWith('lifedrop_token='));
       if (session) cookie = session.split(';')[0];
       let json = null;
       const text = await res.text();
@@ -76,7 +76,7 @@ const BLR = { lat: 12.9716, lng: 77.5946 };
 
 async function main() {
   const mongod = await MongoMemoryServer.create();
-  process.env.MONGODB_URI = mongod.getUri('lifeline_test');
+  process.env.MONGODB_URI = mongod.getUri('lifedrop_test');
 
   const { connect, disconnect } = require('../src/config/db');
   const { createApp } = require('../src/app');

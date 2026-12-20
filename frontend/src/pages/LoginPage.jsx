@@ -59,10 +59,10 @@ export default function LoginPage() {
   return (
     <div className="mx-auto flex max-w-md flex-col justify-center px-4 py-12 sm:px-6 sm:py-16">
       <div className="text-center">
-        <Link to="/" className="inline-block rounded-lg" aria-label="Lifeline home">
+        <Link to="/" className="inline-block rounded-lg" aria-label="LifeDrop home">
           <Logo className="justify-center" />
         </Link>
-        <h1 className="mt-6 text-2xl font-bold tracking-tight text-ink-900">Sign in to Lifeline</h1>
+        <h1 className="mt-6 text-2xl font-bold tracking-tight text-ink-900">Sign in to LifeDrop</h1>
         <p className="mt-2 text-sm text-ink-500">
           Manage your donor profile, respond to requests, or raise a request of your own.
         </p>
@@ -110,29 +110,31 @@ export default function LoginPage() {
       </form>
 
       <p className="mt-6 text-center text-sm text-ink-500">
-        New to Lifeline?{' '}
+        New to LifeDrop?{' '}
         <Link to="/register" className="link">
           Create an account
         </Link>
       </p>
 
-      <div className="mt-8 rounded-lg border border-ink-200 bg-ink-50 p-4">
-        <p className="text-xs font-semibold text-ink-600">Demo accounts (seeded development data)</p>
-        <dl className="mt-2 space-y-1 text-xs text-ink-500">
-          <div className="flex justify-between gap-3">
-            <dt>Donor</dt>
-            <dd className="font-mono">donor1@demo.lifeline.test</dd>
-          </div>
-          <div className="flex justify-between gap-3">
-            <dt>Seeker</dt>
-            <dd className="font-mono">seeker1@demo.lifeline.test</dd>
-          </div>
-          <div className="flex justify-between gap-3">
-            <dt>Password</dt>
-            <dd className="font-mono">Demo@1234</dd>
-          </div>
-        </dl>
-      </div>
+      {import.meta.env.DEV && (
+        <div className="mt-8 rounded-lg border border-ink-200 bg-ink-50 p-4">
+          <p className="text-xs font-semibold text-ink-600">Demo accounts (seeded development data)</p>
+          <dl className="mt-2 space-y-1 text-xs text-ink-500">
+            <div className="flex justify-between gap-3">
+              <dt>Donor</dt>
+              <dd className="font-mono">donor1@demo.lifedrop.test</dd>
+            </div>
+            <div className="flex justify-between gap-3">
+              <dt>Seeker</dt>
+              <dd className="font-mono">seeker1@demo.lifedrop.test</dd>
+            </div>
+            <div className="flex justify-between gap-3">
+              <dt>Password</dt>
+              <dd className="font-mono">Demo@1234</dd>
+            </div>
+          </dl>
+        </div>
+      )}
     </div>
   );
 }

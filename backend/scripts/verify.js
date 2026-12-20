@@ -76,10 +76,10 @@ async function main() {
   const loginRes = await fetch(`${base}/api/auth/login`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ email: 'seeker1@demo.lifeline.test', password: 'Demo@1234' }),
+    body: JSON.stringify({ email: 'seeker1@demo.lifedrop.test', password: 'Demo@1234' }),
   });
   const setC = loginRes.headers.getSetCookie();
-  const cookie = setC.find((c) => c.startsWith('lifeline_token=')).split(';')[0];
+  const cookie = setC.find((c) => c.startsWith('lifedrop_token=')).split(';')[0];
   jar.push(cookie);
   const loginJson = await loginRes.json();
   ok(`login ${loginRes.status} as ${loginJson.data.user.name} (role=${loginJson.data.user.role})`);
@@ -94,7 +94,7 @@ async function main() {
   const bad = await fetch(`${base}/api/auth/login`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ email: 'seeker1@demo.lifeline.test', password: 'wrong-password' }),
+    body: JSON.stringify({ email: 'seeker1@demo.lifedrop.test', password: 'wrong-password' }),
   });
   ok(`wrong password -> ${bad.status}`);
 

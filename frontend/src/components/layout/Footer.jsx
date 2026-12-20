@@ -9,11 +9,11 @@ export default function Footer() {
           <div className="lg:col-span-2">
             <Logo />
             <p className="mt-3 max-w-sm text-sm leading-relaxed text-ink-500">
-              Lifeline helps people find compatible, available blood donors nearby — and helps donors respond when
+              LifeDrop helps people find compatible, available blood donors nearby — and helps donors respond when
               they are needed.
             </p>
             <p className="mt-4 max-w-md rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs leading-relaxed text-amber-900">
-              <strong className="font-semibold">Medical disclaimer:</strong> Lifeline is a donor discovery and
+              <strong className="font-semibold">Medical disclaimer:</strong> LifeDrop is a donor discovery and
               coordination tool. It is not a medical service and does not replace doctors, hospitals, blood banks or
               emergency services. Final donation and transfusion eligibility must always be confirmed by a qualified
               medical professional or the relevant blood bank.
@@ -58,7 +58,7 @@ export default function Footer() {
         </div>
 
         <div className="mt-8 flex flex-col items-start justify-between gap-3 border-t border-ink-100 pt-6 text-xs text-ink-400 sm:flex-row sm:items-center">
-          <p>© {new Date().getFullYear()} Lifeline. A demonstration platform for blood donor coordination.</p>
+          <p>© {new Date().getFullYear()} LifeDrop. A demonstration platform for blood donor coordination.</p>
           <p>Built for coordination, not medical advice.</p>
         </div>
       </div>

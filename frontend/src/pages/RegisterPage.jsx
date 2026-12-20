@@ -156,7 +156,7 @@ export default function RegisterPage() {
   return (
     <div className="mx-auto max-w-2xl px-4 py-10 sm:px-6 sm:py-14">
       <div className="text-center">
-        <Link to="/" className="inline-block rounded-lg" aria-label="Lifeline home">
+        <Link to="/" className="inline-block rounded-lg" aria-label="LifeDrop home">
           <Logo className="justify-center" />
         </Link>
         <h1 className="mt-6 text-2xl font-bold tracking-tight text-ink-900">Register as a blood donor</h1>
@@ -353,7 +353,7 @@ export default function RegisterPage() {
           />
 
           <p className="rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs leading-relaxed text-amber-900">
-            <strong className="font-semibold">Medical disclaimer:</strong> Lifeline does not decide whether you can
+            <strong className="font-semibold">Medical disclaimer:</strong> LifeDrop does not decide whether you can
             donate. Final eligibility is confirmed by the collecting blood bank or a qualified medical professional.
           </p>
 

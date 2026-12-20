@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import Button from '../components/ui/Button';
 import Input from '../components/ui/Input';
 import { BloodGroupBadge } from '../components/ui/Badge';
@@ -29,6 +29,7 @@ const DEFAULT_FILTERS = {
  */
 export default function SearchPage() {
   const [searchParams, setSearchParams] = useSearchParams();
+  const navigate = useNavigate();
   const geo = useGeolocation();
 
   // --- Read state from the URL ---
@@ -57,6 +58,7 @@ export default function SearchPage() {
   const [locationLabel, setLocationLabel] = useState(null);
   const [selectedId, setSelectedId] = useState(null);
   const [mobileView, setMobileView] = useState('list'); // list | map
+  const [desktopView, setDesktopView] = useState('split'); // split | map | list
   const [showFilters, setShowFilters] = useState(false);
   const [requestTarget, setRequestTarget] = useState(null);
   const [searchText, setSearchText] = useState(filters.q);
@@ -230,7 +232,14 @@ export default function SearchPage() {
 
       {/* --- Results --- */}
       {center && (
-        <div className="mt-6 grid gap-6 lg:grid-cols-[17rem_minmax(0,1fr)] xl:grid-cols-[18rem_minmax(0,1fr)_22rem]">
+        <div
+          className={cx(
+            'mt-6 grid gap-6',
+            desktopView === 'split'
+              ? 'lg:grid-cols-[16rem_minmax(0,1fr)_24rem] xl:grid-cols-[16.5rem_minmax(0,1fr)_28rem]'
+              : 'lg:grid-cols-[16.5rem_minmax(0,1fr)]'
+          )}
+        >
           {/* Filters: sidebar on desktop, sheet on mobile */}
           <aside className="hidden lg:block">
             <div className="card sticky top-20 max-h-[calc(100vh-6rem)] overflow-y-auto p-4">
@@ -253,7 +262,7 @@ export default function SearchPage() {
           </aside>
 
           {/* Results column */}
-          <section aria-labelledby="results-heading">
+          <section aria-labelledby="results-heading" className="min-w-0">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="min-w-0">
                 <h2 id="results-heading" className="text-sm font-semibold text-ink-900">
@@ -281,8 +290,8 @@ export default function SearchPage() {
                 </p>
               </div>
 
-              {/* Mobile: list/map toggle — a real view switch, not decoration */}
-              <div className="flex rounded-lg border border-ink-200 p-0.5 lg:hidden" role="tablist" aria-label="View">
+              {/* Mobile: list/map toggle */}
+              <div className="flex rounded-lg border border-ink-200 bg-white p-0.5 lg:hidden" role="tablist" aria-label="Mobile view">
                 <ToggleButton active={mobileView === 'list'} onClick={() => setMobileView('list')}>
                   List
                 </ToggleButton>
@@ -290,23 +299,70 @@ export default function SearchPage() {
                   Map
                 </ToggleButton>
               </div>
+
+              {/* Desktop: split / large map / list view toggle */}
+              <div className="hidden rounded-lg border border-ink-200 bg-white p-0.5 lg:flex" role="tablist" aria-label="Desktop view">
+                <ToggleButton active={desktopView === 'split'} onClick={() => setDesktopView('split')}>
+                  Split view
+                </ToggleButton>
+                <ToggleButton active={desktopView === 'map'} onClick={() => setDesktopView('map')}>
+                  Expanded map
+                </ToggleButton>
+                <ToggleButton active={desktopView === 'list'} onClick={() => setDesktopView('list')}>
+                  List only
+                </ToggleButton>
+              </div>
             </div>
 
             {/* Map on mobile */}
             {mobileView === 'map' && (
-              <div className="mt-4 h-[60vh] lg:hidden">
+              <div className="mt-4 h-[64vh] min-h-[400px] lg:hidden">
                 <DonorMap
                   center={center}
                   donors={donors}
                   selectedId={selectedId}
                   onSelectDonor={setSelectedId}
+                  onViewDonor={(id) => navigate(`/donors/${id}`)}
+                  onRequestDonor={setRequestTarget}
                   radiusKm={filters.radius}
                   height="100%"
                 />
               </div>
             )}
 
-            <div className={cx('mt-4', mobileView === 'map' && 'hidden lg:block')}>
+            {/* Expanded full-width interactive map on desktop */}
+            {desktopView === 'map' && (
+              <div className="mt-4 hidden lg:block">
+                <div className="h-[64vh] min-h-[480px]">
+                  <DonorMap
+                    center={center}
+                    donors={donors}
+                    selectedId={selectedId}
+                    onSelectDonor={setSelectedId}
+                    onViewDonor={(id) => navigate(`/donors/${id}`)}
+                    onRequestDonor={setRequestTarget}
+                    radiusKm={filters.radius}
+                    height="100%"
+                  />
+                </div>
+                {donors.length > 0 && (
+                  <div className="mt-4 flex gap-3 overflow-x-auto pb-2">
+                    {donors.map((donor) => (
+                      <div key={donor.id} className="w-72 shrink-0">
+                        <DonorCard
+                          donor={donor}
+                          selected={selectedId === donor.id}
+                          onSelect={(d) => setSelectedId((prev) => (prev === d.id ? null : d.id))}
+                          onRequest={setRequestTarget}
+                        />
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
+
+            <div className={cx('mt-4', mobileView === 'map' && 'hidden lg:block', desktopView === 'map' && 'lg:hidden')}>
               {results.loading && <DonorListSkeleton count={6} />}
 
               {!results.loading && results.error && (
@@ -390,19 +446,23 @@ export default function SearchPage() {
             </div>
           </section>
 
-          {/* Map on desktop */}
-          <aside className="hidden xl:block">
-            <div className="sticky top-20 h-[calc(100vh-6rem)]">
-              <DonorMap
-                center={center}
-                donors={donors}
-                selectedId={selectedId}
-                onSelectDonor={setSelectedId}
-                radiusKm={filters.radius}
-                height="100%"
-              />
-            </div>
-          </aside>
+          {/* Map on desktop split view */}
+          {desktopView === 'split' && (
+            <aside className="hidden lg:block">
+              <div className="sticky top-20 h-[calc(100vh-6rem)]">
+                <DonorMap
+                  center={center}
+                  donors={donors}
+                  selectedId={selectedId}
+                  onSelectDonor={setSelectedId}
+                  onViewDonor={(id) => navigate(`/donors/${id}`)}
+                  onRequestDonor={setRequestTarget}
+                  radiusKm={filters.radius}
+                  height="100%"
+                />
+              </div>
+            </aside>
+          )}
         </div>
       )}
 

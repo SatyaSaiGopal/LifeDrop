@@ -1,10 +1,11 @@
 import { useCallback, useMemo, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import Button from '../components/ui/Button';
 import Input from '../components/ui/Input';
 import Select from '../components/ui/Select';
 import { BloodGroupBadge } from '../components/ui/Badge';
 import RequestCard from '../components/donor/RequestCard';
+import DonorMap from '../components/donor/DonorMap';
 import { EmptyState, ErrorState, RequestCardSkeleton } from '../components/feedback/States';
 import { useAsyncResource } from '../hooks/useAsyncResource';
 import { useDebouncedValue } from '../hooks/useDebouncedValue';
@@ -30,8 +31,11 @@ const SCOPE_OPTIONS = [
 /** Blood request feed with real filters, scopes and distance sorting. */
 export default function RequestsPage() {
   const [searchParams, setSearchParams] = useSearchParams();
+  const navigate = useNavigate();
   const { isAuthenticated, isDonor } = useAuth();
   const geo = useGeolocation();
+  const [viewMode, setViewMode] = useState('split'); // split | list | map
+  const [selectedRequestId, setSelectedRequestId] = useState(null);
 
   const filters = useMemo(
     () => ({
@@ -325,15 +329,57 @@ export default function RequestsPage() {
 
           {!needsAuth && !resource.loading && !resource.error && requests.length > 0 && (
             <>
-              <p className="mb-3 text-xs text-ink-500">
-                {meta?.total ?? requests.length} request{(meta?.total ?? requests.length) === 1 ? '' : 's'}
-                {filters.near ? ' near you' : ''}
-              </p>
-              <div className="grid gap-4 sm:grid-cols-2">
-                {requests.map((request) => (
-                  <RequestCard key={request.id} request={request} />
-                ))}
+              <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+                <p className="text-xs text-ink-500">
+                  {meta?.total ?? requests.length} request{(meta?.total ?? requests.length) === 1 ? '' : 's'}
+                  {filters.near ? ' near you' : ''}
+                </p>
+
+                <div className="flex rounded-lg border border-ink-200 bg-white p-0.5" role="tablist" aria-label="Requests view">
+                  {[
+                    { key: 'split', label: 'Map + List' },
+                    { key: 'map', label: 'Map' },
+                    { key: 'list', label: 'List' },
+                  ].map((tab) => (
+                    <button
+                      key={tab.key}
+                      type="button"
+                      role="tab"
+                      aria-selected={viewMode === tab.key}
+                      onClick={() => setViewMode(tab.key)}
+                      className={cx(
+                        'rounded-md px-2.5 py-1 text-xs font-semibold transition-colors',
+                        viewMode === tab.key ? 'bg-ink-900 text-white' : 'text-ink-600 hover:bg-ink-100'
+                      )}
+                    >
+                      {tab.label}
+                    </button>
+                  ))}
+                </div>
               </div>
+
+              {(viewMode === 'split' || viewMode === 'map') && (
+                <div className={cx('mb-5', viewMode === 'map' ? 'h-[62vh] min-h-[420px]' : 'h-72 sm:h-80')}>
+                  <DonorMap
+                    mode="requests"
+                    requests={requests}
+                    center={filters.near && filters.lat && filters.lng ? { latitude: filters.lat, longitude: filters.lng } : null}
+                    radiusKm={filters.near ? filters.radius : null}
+                    selectedId={selectedRequestId}
+                    onSelectRequest={setSelectedRequestId}
+                    onViewRequest={(id) => navigate(`/requests/${id}`)}
+                    height="100%"
+                  />
+                </div>
+              )}
+
+              {viewMode !== 'map' && (
+                <div className="grid gap-4 sm:grid-cols-2">
+                  {requests.map((request) => (
+                    <RequestCard key={request.id} request={request} />
+                  ))}
+                </div>
+              )}
 
               {meta && meta.totalPages > 1 && (
                 <nav className="mt-8 flex items-center justify-between gap-4" aria-label="Request pages">

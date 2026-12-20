@@ -2,7 +2,7 @@ const ApiError = require('../utils/ApiError');
 const { verifyToken } = require('../services/token.service');
 const User = require('../models/User');
 
-const COOKIE_NAME = 'lifeline_token';
+const COOKIE_NAME = 'lifedrop_token';
 
 /**
  * Resolve the caller from the httpOnly cookie (web client) or an

@@ -3,7 +3,7 @@
  * The primary session is an httpOnly cookie the JS never sees; this only
  * exists so non-browser clients can authenticate.
  */
-const KEY = 'lifeline.token';
+const KEY = 'lifedrop.token';
 
 export function getToken() {
   try {

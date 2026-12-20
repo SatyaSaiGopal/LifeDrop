@@ -197,7 +197,7 @@ export default function DonorProfilePage() {
             <svg viewBox="0 0 16 16" className="mt-px h-4 w-4 shrink-0" fill="currentColor" aria-hidden="true">
               <path d="M8 1.5 2.5 4v4c0 3.4 2.4 6.4 5.5 7.5 3.1-1.1 5.5-4.1 5.5-7.5V4L8 1.5Zm0 2.2a1.3 1.3 0 1 1 0 2.6 1.3 1.3 0 0 1 0-2.6Zm2 7.3H6v-1c0-.9.7-1.5 1.5-1.5h1c.8 0 1.5.6 1.5 1.5v1Z" />
             </svg>
-            For privacy, Lifeline shows an approximate area rather than this donor's exact address. Contact details
+            For privacy, LifeDrop shows an approximate area rather than this donor's exact address. Contact details
             are shared only after the donor accepts a request.
           </p>
 

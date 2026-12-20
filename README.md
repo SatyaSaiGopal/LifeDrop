@@ -35,7 +35,7 @@ https://lifedrop-mu.vercel.app/
 
 ## Product overview
 
-Lifeline solves one problem: **finding a suitable blood donor quickly, without
+LifeDrop solves one problem: **finding a suitable blood donor quickly, without
 sacrificing anyone's privacy.**
 
 Two roles use the platform:
@@ -217,7 +217,7 @@ fsd_project/
 | --- | --- | --- | --- |
 | `NODE_ENV` | no | `development` | Enables production hardening when set to `production` |
 | `PORT` | no | `5000` | API port |
-| `MONGODB_URI` | **yes** | `mongodb://127.0.0.1:27017/lifeline` | MongoDB connection string |
+| `MONGODB_URI` | **yes** | `mongodb://127.0.0.1:27017/lifedrop` | MongoDB connection string |
 | `JWT_SECRET` | **yes in prod** | insecure dev fallback | Token signing secret |
 | `JWT_EXPIRES_IN` | no | `7d` | Session lifetime |
 | `CLIENT_URL` | no | `http://localhost:5173` | Allowed CORS origins, comma-separated |
@@ -268,7 +268,7 @@ mongod --dbpath C:\data\db
 **Docker (no local install)**
 
 ```bash
-docker run -d --name lifeline-mongo -p 27017:27017 mongo:7
+docker run -d --name lifedrop-mongo -p 27017:27017 mongo:7
 ```
 
 **MongoDB Atlas**
@@ -276,7 +276,7 @@ docker run -d --name lifeline-mongo -p 27017:27017 mongo:7
 Create a free cluster, add a database user, allow your IP, then:
 
 ```
-MONGODB_URI=mongodb+srv://<user>:<password>@<cluster>.mongodb.net/lifeline?retryWrites=true&w=majority
+MONGODB_URI=mongodb+srv://<user>:<password>@<cluster>.mongodb.net/lifedrop?retryWrites=true&w=majority
 ```
 
 Indexes are created automatically on startup outside production (`autoIndex`). In
@@ -324,10 +324,10 @@ All demo accounts use the password **`Demo@1234`**:
 
 | Account | Email |
 | --- | --- |
-| Donor | `donor1@demo.lifeline.test` |
-| Seeker | `seeker1@demo.lifeline.test` |
+| Donor | `donor1@demo.lifedrop.test` |
+| Seeker | `seeker1@demo.lifedrop.test` |
 
-Every seeded record uses the `@demo.lifeline.test` domain so it can be removed without
+Every seeded record uses the `@demo.lifedrop.test` domain so it can be removed without
 touching real data. **All names, emails and phone numbers are fictional.**
 
 ---
@@ -561,7 +561,7 @@ hash, or the raw Mongo ObjectId.
 
 ## Medical disclaimer
 
-Lifeline is a **donor discovery and coordination platform**. It is not a medical
+LifeDrop is a **donor discovery and coordination platform**. It is not a medical
 service.
 
 - It does not diagnose, does not decide who can donate or receive blood, and does not

@@ -278,7 +278,7 @@ export default function DashboardPage() {
             <section className="card p-5">
               <h2 className="text-sm font-semibold text-ink-900">Become a donor</h2>
               <p className="mt-1.5 text-xs leading-relaxed text-ink-500">
-                You are using Lifeline to find donors. If you are able to give blood, registering takes a minute and
+                You are using LifeDrop to find donors. If you are able to give blood, registering takes a minute and
                 lets people nearby find you.
               </p>
               <Button as="link" to="/register" variant="primary" size="sm" fullWidth className="mt-3">

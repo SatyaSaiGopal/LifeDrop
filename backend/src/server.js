@@ -8,7 +8,7 @@ async function start() {
 
   const app = createApp();
   const server = app.listen(config.port, '0.0.0.0', () => {
-    logger.info(`Lifeline API listening on http://0.0.0.0:${config.port} (${config.env})`);
+    logger.info(`LifeDrop API listening on http://0.0.0.0:${config.port} (${config.env})`);
   });
 
   // Graceful shutdown so in-flight requests finish and Mongo closes cleanly.

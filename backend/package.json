@@ -1,8 +1,8 @@
 {
-  "name": "lifeline-backend",
+  "name": "lifedrop-backend",
   "version": "1.0.0",
   "private": true,
-  "description": "Lifeline API - blood donor discovery and coordination platform",
+  "description": "LifeDrop API - blood donor discovery and coordination platform",
   "main": "src/server.js",
   "type": "commonjs",
   "engines": {

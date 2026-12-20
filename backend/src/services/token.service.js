@@ -8,12 +8,12 @@ const config = require('../config/env');
 function signToken(user) {
   return jwt.sign({ sub: user._id.toString(), role: user.role }, config.jwt.secret, {
     expiresIn: config.jwt.expiresIn,
-    issuer: 'lifeline-api',
+    issuer: 'lifedrop-api',
   });
 }
 
 function verifyToken(token) {
-  return jwt.verify(token, config.jwt.secret, { issuer: 'lifeline-api' });
+  return jwt.verify(token, config.jwt.secret, { issuer: 'lifedrop-api' });
 }
 
 /** Cookie options for the httpOnly session cookie used by the web client. */

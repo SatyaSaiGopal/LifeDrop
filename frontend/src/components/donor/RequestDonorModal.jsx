@@ -96,7 +96,7 @@ export default function RequestDonorModal({ donor, open, onClose }) {
             <p className="font-semibold text-ink-800">How this works</p>
             <ol className="mt-2 space-y-1.5 text-xs">
               <li>1. You create a blood request with the hospital and how urgently it is needed.</li>
-              <li>2. Lifeline shows the request to compatible donors near the hospital, including this donor.</li>
+              <li>2. LifeDrop shows the request to compatible donors near the hospital, including this donor.</li>
               <li>3. If this donor accepts, their preferred contact method is shared with you and you coordinate directly.</li>
             </ol>
           </div>

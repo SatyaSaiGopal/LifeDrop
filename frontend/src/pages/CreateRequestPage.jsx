@@ -205,7 +205,7 @@ export default function CreateRequestPage() {
       <header>
         <h1 className="text-2xl font-bold tracking-tight text-ink-900">Create a blood request</h1>
         <p className="mt-1.5 text-sm text-ink-600">
-          Tell us what is needed and where. Lifeline will show it to compatible donors near the hospital.
+          Tell us what is needed and where. LifeDrop will show it to compatible donors near the hospital.
         </p>
       </header>
 
@@ -273,7 +273,7 @@ export default function CreateRequestPage() {
             {errors.bloodGroup && <p className="field-error">{errors.bloodGroup}</p>}
             {values.bloodGroup && (
               <p className="field-hint">
-                Lifeline will also include donors whose blood is compatible with {values.bloodGroup}, not just exact
+                LifeDrop will also include donors whose blood is compatible with {values.bloodGroup}, not just exact
                 matches.
               </p>
             )}
@@ -345,7 +345,7 @@ export default function CreateRequestPage() {
 
         <p className="rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs leading-relaxed text-amber-900">
           <strong className="font-semibold">Before you post:</strong> for medical emergencies, contact your hospital or
-          local blood bank first. Lifeline helps you coordinate donors; it does not provide blood or medical advice.
+          local blood bank first. LifeDrop helps you coordinate donors; it does not provide blood or medical advice.
         </p>
 
         <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">

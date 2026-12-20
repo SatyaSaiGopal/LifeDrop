@@ -4,6 +4,7 @@ import Button from '../components/ui/Button';
 import Badge, { BloodGroupBadge } from '../components/ui/Badge';
 import { ConfirmDialog } from '../components/ui/Modal';
 import { ErrorState, LoadingState } from '../components/feedback/States';
+import DonorMap from '../components/donor/DonorMap';
 import { useAsyncResource } from '../hooks/useAsyncResource';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
@@ -185,6 +186,27 @@ export default function RequestDetailPage() {
           <Fact label="Posted">{relativeTime(request.createdAt)}</Fact>
         </dl>
 
+        {/* Hospital approximate area map */}
+        {Array.isArray(request.approxLocation) && request.approxLocation.length === 2 && (
+          <div className="border-t border-ink-100 p-5 sm:p-6">
+            <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+              <h2 className="text-sm font-semibold text-ink-900">Hospital area map</h2>
+              <span className="text-xs text-ink-500">Approximate 5 km zone for privacy</span>
+            </div>
+            <div className="h-64 sm:h-72">
+              <DonorMap
+                mode="requests"
+                requests={[request]}
+                center={{ latitude: request.approxLocation[1], longitude: request.approxLocation[0] }}
+                radiusKm={5}
+                showLegend
+                showCenterMarker={false}
+                height="100%"
+              />
+            </div>
+          </div>
+        )}
+
         {/* Contact — revealed only when permitted */}
         {canViewContact && request.contactPhone && (
           <div className="border-t border-ink-100 p-5 sm:p-6">
@@ -332,7 +354,7 @@ export default function RequestDetailPage() {
       </article>
 
       <p className="mt-6 rounded-lg border border-ink-200 bg-ink-50 p-3 text-xs leading-relaxed text-ink-500">
-        Lifeline does not verify medical need or blood availability. Always confirm requirements with the hospital or
+        LifeDrop does not verify medical need or blood availability. Always confirm requirements with the hospital or
         blood bank. In an emergency, contact them directly.
       </p>
 

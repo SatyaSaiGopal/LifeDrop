@@ -23,7 +23,7 @@ const config = {
   isProduction,
   isTest,
   port: Number(process.env.PORT) || 5000,
-  mongoUri: required('MONGODB_URI', 'mongodb://127.0.0.1:27017/lifeline'),
+  mongoUri: required('MONGODB_URI', 'mongodb://127.0.0.1:27017/lifedrop'),
   jwt: {
     secret: required('JWT_SECRET', 'dev-only-insecure-secret-do-not-use-in-production'),
     expiresIn: process.env.JWT_EXPIRES_IN || '7d',
