@@ -29,6 +29,15 @@ function RouteFallback() {
   );
 }
 
+/** Wrap a lazy route component in Suspense so synchronous navigation never suspends unguarded. */
+function lazyRoute(Page) {
+  return (
+    <Suspense fallback={<RouteFallback />}>
+      <Page />
+    </Suspense>
+  );
+}
+
 export default function AppRoutes() {
   return (
     <Routes>
@@ -37,50 +46,20 @@ export default function AppRoutes() {
         <Route index element={<LandingPage />} />
         <Route path="login" element={<LoginPage />} />
         <Route path="register" element={<RegisterPage />} />
-        <Route path="compatibility" element={<CompatibilityPage />} />
-        <Route path="privacy" element={<PrivacyPage />} />
+        <Route path="compatibility" element={lazyRoute(CompatibilityPage)} />
+        <Route path="privacy" element={lazyRoute(PrivacyPage)} />
 
-        <Route
-          path="search"
-          element={
-            <Suspense fallback={<RouteFallback />}>
-              <SearchPage />
-            </Suspense>
-          }
-        />
-        <Route
-          path="donors/:id"
-          element={
-            <Suspense fallback={<RouteFallback />}>
-              <DonorProfilePage />
-            </Suspense>
-          }
-        />
-        <Route
-          path="requests"
-          element={
-            <Suspense fallback={<RouteFallback />}>
-              <RequestsPage />
-            </Suspense>
-          }
-        />
-        <Route
-          path="requests/:id"
-          element={
-            <Suspense fallback={<RouteFallback />}>
-              <RequestDetailPage />
-            </Suspense>
-          }
-        />
+        <Route path="search" element={lazyRoute(SearchPage)} />
+        <Route path="donors/:id" element={lazyRoute(DonorProfilePage)} />
+        <Route path="requests" element={lazyRoute(RequestsPage)} />
+        <Route path="requests/:id" element={lazyRoute(RequestDetailPage)} />
 
         {/* Authenticated */}
         <Route
           path="requests/new"
           element={
             <ProtectedRoute>
-              <Suspense fallback={<RouteFallback />}>
-                <CreateRequestPage />
-              </Suspense>
+              {lazyRoute(CreateRequestPage)}
             </ProtectedRoute>
           }
         />
@@ -88,9 +67,7 @@ export default function AppRoutes() {
           path="dashboard"
           element={
             <ProtectedRoute>
-              <Suspense fallback={<RouteFallback />}>
-                <DashboardPage />
-              </Suspense>
+              {lazyRoute(DashboardPage)}
             </ProtectedRoute>
           }
         />
@@ -98,9 +75,7 @@ export default function AppRoutes() {
           path="profile"
           element={
             <ProtectedRoute requireDonor>
-              <Suspense fallback={<RouteFallback />}>
-                <ProfilePage />
-              </Suspense>
+              {lazyRoute(ProfilePage)}
             </ProtectedRoute>
           }
         />
