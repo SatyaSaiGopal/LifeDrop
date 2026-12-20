@@ -6,15 +6,10 @@ import 'leaflet/dist/leaflet.css';
 /**
  * Interactive Leaflet map for LifeDrop.
  *
- * Supports two visualization modes:
- * - "donors": plots nearby donors around a search centre with concentric
- *   radius rings, pulsing availability halos, distance lines to selected
- *   donors, and actionable popups.
- * - "requests": plots open blood requests colour-coded by urgency with
- *   clickable hospital area popups.
- *
- * Uses free raster tiles (OpenStreetMap, CartoDB Light, Esri Satellite) with
- * zero API keys required.
+ * Uses 100% key-free public tile servers:
+ * - Street: OpenStreetMap
+ * - Minimal: Esri World Topographic (soft, low-clutter basemap without API keys)
+ * - Satellite: Esri World Imagery
  */
 
 const TILE_LAYERS = {
@@ -26,8 +21,8 @@ const TILE_LAYERS = {
   },
   clean: {
     label: 'Minimal',
-    url: 'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; CARTO',
+    url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}',
+    attribution: 'Tiles &copy; Esri &mdash; Esri, DeLorme, NAVTEQ, TomTom, Intermap',
     maxZoom: 19,
   },
   satellite: {
@@ -39,83 +34,70 @@ const TILE_LAYERS = {
 };
 
 const URGENCY_COLORS = {
-  critical: { bg: '#991b1b', pulse: 'rgba(153, 27, 27, 0.5)', border: '#fee2e2', fg: '#ffffff' },
-  high: { bg: '#dc2626', pulse: 'rgba(220, 38, 38, 0.45)', border: '#ffffff', fg: '#ffffff' },
-  normal: { bg: '#d97706', pulse: 'rgba(217, 119, 6, 0.35)', border: '#ffffff', fg: '#ffffff' },
-  low: { bg: '#475569', pulse: null, border: '#ffffff', fg: '#ffffff' },
+  critical: { fill: '#991b1b', stroke: '#fee2e2', text: '#ffffff' },
+  high: { fill: '#dc2626', stroke: '#ffffff', text: '#ffffff' },
+  normal: { fill: '#d97706', stroke: '#ffffff', text: '#ffffff' },
+  low: { fill: '#475569', stroke: '#ffffff', text: '#ffffff' },
 };
 
+/** Crisp SVG teardrop map pin — renders identically and sharply on PC & mobile. */
 function donorIcon({ bloodGroup, available, selected }) {
   const negative = bloodGroup?.endsWith('-');
-  const bg = selected ? '#991b1b' : available ? (negative ? '#fff1f1' : '#e63b3b') : '#64748b';
-  const fg = available && !negative && !selected ? '#ffffff' : selected ? '#ffffff' : available ? '#991b1b' : '#ffffff';
-  const size = selected ? 38 : 30;
-  const ringColor = selected ? 'rgba(153, 27, 27, 0.45)' : 'rgba(230, 59, 59, 0.42)';
-  const border = selected ? '3px solid #fef2f2' : '2.5px solid #ffffff';
-  const pulse =
-    available || selected
-      ? `<span class="lifedrop-pulse-ring" style="width:${size + 14}px;height:${size + 14}px;background:${ringColor};"></span>`
-      : '';
+  const fill = selected ? '#7f1d1d' : available ? (negative ? '#fff1f2' : '#dc2626') : '#64748b';
+  const stroke = selected ? '#fef2f2' : available && negative ? '#dc2626' : '#ffffff';
+  const text = available && negative && !selected ? '#991b1b' : '#ffffff';
+  const w = selected ? 38 : 32;
+  const h = selected ? 46 : 40;
+  const fontSize = (bloodGroup || '').length > 2 ? (selected ? 10.5 : 9) : selected ? 12 : 10.5;
+
+  const halo = selected
+    ? `<circle cx="16" cy="14" r="14" fill="none" stroke="#991b1b" stroke-width="2" stroke-opacity="0.35" />`
+    : '';
 
   return L.divIcon({
     className: 'lifedrop-marker',
-    html: `<span style="position:relative;display:flex;align-items:center;justify-content:center;width:${size}px;height:${size}px;">
-      ${pulse}
-      <span style="
-        position:relative;z-index:2;
-        display:flex;align-items:center;justify-content:center;
-        width:${size}px;height:${size}px;border-radius:9999px;
-        background:${bg};color:${fg};
-        font-weight:700;font-size:${selected ? 12 : 10}px;
-        border:${border};
-        box-shadow:0 3px 10px rgba(16,24,40,.35);
-        letter-spacing:-.02em;
-        opacity:${available || selected ? 1 : 0.85};
-      ">${bloodGroup ?? ''}</span>
-    </span>`,
-    iconSize: [size, size],
-    iconAnchor: [size / 2, size / 2],
-    popupAnchor: [0, -size / 2 - 2],
+    html: `<svg class="lifedrop-pin-svg" width="${w}" height="${h}" viewBox="0 0 32 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      ${halo}
+      <path d="M16 2C9.373 2 4 7.373 4 14c0 8.5 12 23 12 23s12-14.5 12-23c0-6.627-5.373-12-12-12Z"
+        fill="${fill}" stroke="${stroke}" stroke-width="2.25" stroke-linejoin="round" />
+      <text x="16" y="17.5" text-anchor="middle" fill="${text}"
+        font-family="Inter, system-ui, sans-serif" font-weight="700" font-size="${fontSize}">${bloodGroup ?? ''}</text>
+    </svg>`,
+    iconSize: [w, h],
+    iconAnchor: [w / 2, h - 2],
+    popupAnchor: [0, -h + 8],
   });
 }
 
 function requestIcon({ bloodGroup, urgency = 'normal', selected }) {
   const palette = URGENCY_COLORS[urgency] || URGENCY_COLORS.normal;
-  const size = selected ? 38 : 32;
-  const pulse =
-    palette.pulse || selected
-      ? `<span class="lifedrop-pulse-ring" style="width:${size + 16}px;height:${size + 16}px;background:${palette.pulse || 'rgba(220,38,38,0.4)'};"></span>`
-      : '';
+  const w = selected ? 38 : 32;
+  const h = selected ? 46 : 40;
+  const fontSize = (bloodGroup || '').length > 2 ? (selected ? 10.5 : 9) : selected ? 12 : 10.5;
 
   return L.divIcon({
     className: 'lifedrop-request-marker',
-    html: `<span style="position:relative;display:flex;align-items:center;justify-content:center;width:${size}px;height:${size}px;">
-      ${pulse}
-      <span style="
-        position:relative;z-index:2;
-        display:flex;align-items:center;justify-content:center;
-        width:${size}px;height:${size}px;border-radius:10px;
-        background:${palette.bg};color:${palette.fg};
-        font-weight:700;font-size:${selected ? 12 : 10}px;
-        border:2.5px solid ${palette.border};
-        box-shadow:0 3px 10px rgba(16,24,40,.35);
-        letter-spacing:-.02em;
-      ">${bloodGroup ?? ''}</span>
-    </span>`,
-    iconSize: [size, size],
-    iconAnchor: [size / 2, size / 2],
-    popupAnchor: [0, -size / 2 - 2],
+    html: `<svg class="lifedrop-pin-svg" width="${w}" height="${h}" viewBox="0 0 32 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M16 2C9.373 2 4 7.373 4 14c0 8.5 12 23 12 23s12-14.5 12-23c0-6.627-5.373-12-12-12Z"
+        fill="${palette.fill}" stroke="${selected ? '#111827' : palette.stroke}" stroke-width="2.25" stroke-linejoin="round" />
+      <text x="16" y="17.5" text-anchor="middle" fill="${palette.text}"
+        font-family="Inter, system-ui, sans-serif" font-weight="700" font-size="${fontSize}">${bloodGroup ?? ''}</text>
+    </svg>`,
+    iconSize: [w, h],
+    iconAnchor: [w / 2, h - 2],
+    popupAnchor: [0, -h + 8],
   });
 }
 
 const centerIcon = L.divIcon({
   className: 'lifedrop-center',
-  html: `<span style="position:relative;display:flex;align-items:center;justify-content:center;width:22px;height:22px;">
-    <span class="lifedrop-pulse-ring" style="width:36px;height:36px;background:rgba(15,118,110,0.32);"></span>
-    <span style="position:relative;z-index:2;display:flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:9999px;background:#0f766e;border:3px solid #fff;box-shadow:0 2px 8px rgba(16,24,40,.45)"></span>
-  </span>`,
-  iconSize: [22, 22],
-  iconAnchor: [11, 11],
+  html: `<svg class="lifedrop-pin-svg" width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <circle cx="12" cy="12" r="10" fill="#0f766e" fill-opacity="0.22" />
+    <circle cx="12" cy="12" r="6" fill="#0f766e" stroke="#ffffff" stroke-width="2.5" />
+  </svg>`,
+  iconSize: [24, 24],
+  iconAnchor: [12, 12],
+  popupAnchor: [0, -10],
 });
 
 /** Compute bounding coordinates for a radius circle in kilometres. */
@@ -128,10 +110,25 @@ function radiusBounds([lat, lng], radiusKm) {
   ]);
 }
 
-/** Auto-fit viewport to points/center and expose imperative fit actions. */
+/** Auto-fit viewport to points/center and keep Leaflet aligned across PC resizes. */
 function ViewportController({ center, points, radiusKm, selectedId, fitTrigger, fitMode }) {
   const map = useMap();
   const lastSelected = useRef(null);
+
+  useEffect(() => {
+    const container = map.getContainer();
+    if (!container || typeof ResizeObserver === 'undefined') return undefined;
+    let rafId = null;
+    const observer = new ResizeObserver(() => {
+      if (rafId) cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(() => map.invalidateSize({ animate: false }));
+    });
+    observer.observe(container);
+    return () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      observer.disconnect();
+    };
+  }, [map]);
 
   const coordsKey = `${center?.[0] ?? ''},${center?.[1] ?? ''}|${points.map((p) => p.id).join(',')}|${fitTrigger}|${fitMode}`;
 
@@ -148,7 +145,7 @@ function ViewportController({ center, points, radiusKm, selectedId, fitTrigger, 
     });
 
     if (coords.length > 1) {
-      map.fitBounds(L.latLngBounds(coords), { padding: [44, 44], maxZoom: 13, animate: true });
+      map.fitBounds(L.latLngBounds(coords), { padding: [46, 46], maxZoom: 13, animate: true });
     } else if (coords.length === 1) {
       map.setView(coords[0], radiusKm ? Math.max(10, Math.min(13, Math.round(14 - Math.log2(Math.max(1, radiusKm))))) : 13, {
         animate: true,
@@ -290,6 +287,9 @@ export default function LeafletMap({
         {/* Search centre */}
         {center && showCenterMarker && (
           <Marker position={center} icon={centerIcon}>
+            <Tooltip direction="top" offset={[0, -10]} className="lifedrop-hover-tooltip">
+              Search centre
+            </Tooltip>
             <Popup>
               <div className="min-w-[8rem]">
                 <p className="text-xs font-semibold text-ink-900">
@@ -325,6 +325,15 @@ export default function LeafletMap({
                   : `${point.name}, ${point.bloodGroup}`
               }
             >
+              <Tooltip direction="top" offset={[0, -34]} className="lifedrop-hover-tooltip">
+                {mode === 'requests'
+                  ? `${point.bloodGroup} · ${point.unitsRequired}u · ${point.hospitalName}`
+                  : `${point.name} · ${point.bloodGroup}${
+                      point.distanceKm != null
+                        ? ` (${point.distanceKm < 1 ? `${Math.round(point.distanceKm * 1000)} m` : `${point.distanceKm} km`})`
+                        : ''
+                    }`}
+              </Tooltip>
               <Popup>
                 {mode === 'requests' ? (
                   <div className="min-w-[12.5rem] space-y-2">
@@ -494,7 +503,7 @@ export default function LeafletMap({
               </>
             ) : (
               <>
-                {center && (
+                {center && showCenterMarker && (
                   <span className="inline-flex items-center gap-1 font-medium">
                     <span className="h-2.5 w-2.5 rounded-full bg-teal-700" /> Center
                   </span>

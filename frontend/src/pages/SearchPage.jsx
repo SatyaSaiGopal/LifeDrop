@@ -236,8 +236,8 @@ export default function SearchPage() {
           className={cx(
             'mt-6 grid gap-6',
             desktopView === 'split'
-              ? 'lg:grid-cols-[16rem_minmax(0,1fr)_24rem] xl:grid-cols-[16.5rem_minmax(0,1fr)_28rem]'
-              : 'lg:grid-cols-[16.5rem_minmax(0,1fr)]'
+              ? 'lg:grid-cols-[14.5rem_minmax(0,1fr)_22rem] xl:grid-cols-[16rem_minmax(0,1fr)_27rem]'
+              : 'lg:grid-cols-[16rem_minmax(0,1fr)]'
           )}
         >
           {/* Filters: sidebar on desktop, sheet on mobile */}
@@ -401,7 +401,7 @@ export default function SearchPage() {
 
               {!results.loading && !results.error && donors.length > 0 && (
                 <>
-                  <div className="grid gap-4 sm:grid-cols-2">
+                  <div className={cx('grid gap-4', desktopView === 'split' ? 'sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2' : 'sm:grid-cols-2')}>
                     {donors.map((donor) => (
                       <DonorCard
                         key={donor.id}
@@ -449,7 +449,7 @@ export default function SearchPage() {
           {/* Map on desktop split view */}
           {desktopView === 'split' && (
             <aside className="hidden lg:block">
-              <div className="sticky top-20 h-[calc(100vh-6rem)]">
+              <div className="sticky top-20 h-[calc(100vh-6rem)] min-h-[460px] max-h-[680px]">
                 <DonorMap
                   center={center}
                   donors={donors}
