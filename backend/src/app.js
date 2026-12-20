@@ -30,19 +30,31 @@ function createApp() {
     })
   );
 
-  // --- CORS: only the configured web client, with credentials for the cookie ---
+  // --- CORS: same-host Vercel origins, configured origins, and dev LAN ---
   const allowedOrigins = config.clientUrl.split(',').map((s) => s.trim()).filter(Boolean);
   app.use(
-    cors({
-      origin(origin, callback) {
-        // Allow same-origin/non-browser requests (no Origin header) and the
-        // configured client origins.
-        if (!origin || allowedOrigins.includes(origin)) return callback(null, true);
+    cors((req, callback) => {
+      const origin = req.header('Origin');
+      const host = req.header('x-forwarded-host') || req.header('host');
+      const isSameHost = Boolean(
+        origin && host && (origin === `https://${host}` || origin === `http://${host}`)
+      );
+      const isAllowed =
+        !origin ||
+        isSameHost ||
+        allowedOrigins.includes(origin) ||
+        (!config.isProduction &&
+          /^http:\/\/(localhost|127\.0\.0\.1|10\.0\.2\.2|192\.168\.\d+\.\d+)(:\d+)?$/.test(origin));
+
+      if (!isAllowed) {
         return callback(new Error('Not allowed by CORS'));
-      },
-      credentials: true,
-      methods: ['GET', 'POST', 'PATCH', 'PUT', 'DELETE', 'OPTIONS'],
-      allowedHeaders: ['Content-Type', 'Authorization'],
+      }
+      return callback(null, {
+        origin: true,
+        credentials: true,
+        methods: ['GET', 'POST', 'PATCH', 'PUT', 'DELETE', 'OPTIONS'],
+        allowedHeaders: ['Content-Type', 'Authorization'],
+      });
     })
   );
 

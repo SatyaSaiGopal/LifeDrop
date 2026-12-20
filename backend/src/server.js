@@ -7,8 +7,8 @@ async function start() {
   await connect();
 
   const app = createApp();
-  const server = app.listen(config.port, () => {
-    logger.info(`Lifeline API listening on http://localhost:${config.port} (${config.env})`);
+  const server = app.listen(config.port, '0.0.0.0', () => {
+    logger.info(`Lifeline API listening on http://0.0.0.0:${config.port} (${config.env})`);
   });
 
   // Graceful shutdown so in-flight requests finish and Mongo closes cleanly.

@@ -1,12 +1,20 @@
 const path = require('path');
 const fs = require('fs');
+const os = require('os');
 const crypto = require('crypto');
 const multer = require('multer');
 const config = require('../config/env');
 const ApiError = require('../utils/ApiError');
 
-const UPLOAD_DIR = path.join(__dirname, '..', '..', 'uploads');
-fs.mkdirSync(UPLOAD_DIR, { recursive: true });
+// Vercel serverless functions have a read-only filesystem except /tmp.
+const UPLOAD_DIR = process.env.VERCEL
+  ? path.join(os.tmpdir(), 'lifedrop-uploads')
+  : path.join(__dirname, '..', '..', 'uploads');
+try {
+  fs.mkdirSync(UPLOAD_DIR, { recursive: true });
+} catch {
+  // Ignore if filesystem is read-only outside serverless runtime.
+}
 
 const ALLOWED = {
   'image/jpeg': '.jpg',

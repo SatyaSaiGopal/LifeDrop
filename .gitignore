@@ -1,0 +1,33 @@
+# Environment & secrets — never commit real credentials
+.env
+.env.local
+.env.*.local
+**/.env
+**/.env.local
+**/.env.*.local
+!.env.example
+!**/.env.example
+
+# Vercel local CLI state
+.vercel
+**/.vercel
+
+# Dependencies & build outputs
+node_modules/
+**/node_modules/
+dist/
+**/dist/
+dist-ssr/
+coverage/
+
+# Runtime uploads
+backend/uploads/
+!backend/uploads/.gitkeep
+
+# Logs & OS/editor files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

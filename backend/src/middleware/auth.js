@@ -9,7 +9,7 @@ const COOKIE_NAME = 'lifeline_token';
  * `Authorization: Bearer <token>` header (API/mobile clients). Never throws on
  * a missing token — `requireAuth` decides whether that is fatal.
  */
-async function attachUser(req, _res, next) {
+async function attachUser(req, res, next) {
   try {
     const header = req.headers.authorization || '';
     const bearer = header.startsWith('Bearer ') ? header.slice(7).trim() : null;
